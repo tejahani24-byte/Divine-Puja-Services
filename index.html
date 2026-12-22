@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divine Puja Services</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#fffaf0;color:#333;
+}
+header{
+ background:#8b2500;color:white;
+ padding:20px;text-align:center;
+}
+.logo{font-size:25px;font-weight:bold}
+nav{
+ background:#ffb52e;padding:14px;
+ text-align:center;
+}
+nav a{
+ color:#542000;text-decoration:none;
+ margin:8px;font-weight:bold;
+}
+.hero{text-align:center;padding:45px 18px}
+.hero h1{color:#922d00;margin-bottom:15px}
+.hero p{line-height:1.6}
+.btn{
+ display:inline-block;background:#e87500;
+ color:white;padding:14px 25px;
+ margin-top:20px;border-radius:8px;
+ text-decoration:none;font-weight:bold;
+}
+.services,.booking,#admin{
+ padding:35px 18px;text-align:center;
+}
+.services h2,.booking h2,#admin h2{
+ color:#922d00;margin-bottom:20px;
+}
+.card,.form-card,.admin-card,.payment-card{
+ background:white;padding:22px;
+ margin:15px auto;max-width:430px;
+ border-radius:15px;
+ box-shadow:0 3px 12px #ddd;
+}
+.card h3{color:#8b2500;margin-bottom:10px}
+.form-card input,.form-card select,
+.form-card textarea,.admin-card input{
+ width:100%;padding:13px;margin:9px 0;
+ border:1px solid #ccc;border-radius:8px;
+ font-size:16px;background:white;
+}
+.form-card textarea{min-height:85px}
+.form-card button,.admin-card button,
+.payment-card button{
+ width:100%;padding:14px;
+ border:0;border-radius:8px;
+ font-size:16px;font-weight:bold;
+ cursor:pointer;margin-top:10px;
+}
+.green{background:#128c45;color:white}
+.orange{background:#e87500;color:white}
+.blue{background:#1769aa;color:white}
+.red{background:#d62828;color:white}
+.date-check{color:green;margin:8px}
+#paymentBox{display:none}
+.payment-card{border:1px solid #e6bd70}
+.payment-card h3{color:#8b2500;margin:10px}
+.amount{font-size:30px;color:#128c45;font-weight:bold}
+.small{font-size:13px;color:#777;margin-top:10px}
+.booking-item{
+ background:#fff;padding:18px;
+ margin:15px 0;border:1px solid #eadfc9;
+ border-radius:12px;text-align:left;
+ line-height:1.8;overflow-wrap:anywhere;
+}
+.booking-item button{width:100%;padding:11px;
+ margin-top:8px;border:0;border-radius:7px;
+ color:white;font-weight:bold}
+footer{
+ background:#8b2500;color:white;
+ text-align:center;padding:18px;
+}
+.status{font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🙏 Divine Puja</div>
+ <p>Spiritual Services</p>
+</header>
+
+<nav>
+ <a href="#">Home</a>
+ <a href="#puja">Puja</a>
+ <a href="#booking">Booking</a>
+ <a href="#admin">Admin</a>
+</nav>
+
+<section class="hero">
+ <h1>Welcome to Divine Puja</h1>
+ <p>Experience Divine Blessings.<br>
+ Book Your Special Puja Services With Us.</p>
+ <a href="#puja" class="btn">Explore Puja Services</a>
+</section>
+
+<section class="services" id="puja">
+ <h2>Our Puja Services</h2>
+ <div class="card">
+  <h3>🙏 Hanuman Puja</h3>
+  <p>Special Hanuman Swamy Puja Services.</p>
+ </div>
+ <div class="card">
+  <h3>🔱 Shiva Puja</h3>
+  <p>Divine Lord Shiva Puja Services.</p>
+ </div>
+ <div class="card">
+  <h3>🙏 Ganesh Puja</h3>
+  <p>Special Ganapathi Puja Services.</p>
+ </div>
+</section>
+
+<section class="booking" id="booking">
+ <h2>🙏 Book Your Puja</h2>
+
+ <div class="form-card">
+  <form id="bookingForm">
+
+   <label>Select Puja Date</label>
+   <input type="date" id="date" required>
+   <p id="dateCheck" class="date-check">
+    Date not selected
+   </p>
+
+   <input type="text" id="name"
+    placeholder="Customer Name" required>
+
+   <input type="tel" id="mobile"
+    placeholder="Mobile Number"
+    pattern="[0-9]{10}" maxlength="10" required>
+
+   <select id="pujaName" required>
+    <option value="">Select Puja</option>
+    <option>Hanuman Puja</option>
+    <option>Shiva Puja</option>
+    <option>Ganesh Puja</option>
+   </select>
+
+   <textarea id="address"
+    placeholder="Your Address" required></textarea>
+
+   <button type="submit" class="green">
+    CREATE BOOKING
+   </button>
+  </form>
+ </div>
+
+ <div id="paymentBox" class="payment-card">
+  <h3>🙏 Booking Created Successfully</h3>
+  <p id="bookingDetails"></p>
+<p id="customerPaymentStatus"
+style="font-weight:bold;color:#d97706;">
+Payment Status: Not Paid
+</p>
+  <p>Advance Deposit Amount</p>
+  <div class="amount" id="payAmount">₹0</div>
+
+   
+
+<input type="text" id="transactionId"
+placeholder="Enter UPI Transaction Reference ID"
+style="width:100%;padding:13px;margin:10px 0;border:1px solid #ccc;border-radius:8px;">
+
+   
+
+<div class="qr-payment">
+  <h3>SCAN & PAY USING QR CODE</h3>
+  <img src="razorpay-qr-1797941353667.png"
+       alt="Razorpay Payment QR Code"
+       style="width:250px; max-width:100%; height:auto; display:block; margin:auto;">
+  <p>Scan using PhonePe, Google Pay or Paytm</p>
+</div>
+
+  <button class="blue" onclick="notifyPayment()">
+   I HAVE PAID - NOTIFY ADMIN
+  </button>
+
+  <button class="orange" onclick="sendWhatsApp()">
+   SEND BOOKING ON WHATSAPP
+  </button>
+
+  <p class="small">
+   Payment will be marked Paid only after
+   admin verifies the transaction.
+  </p>
+ </div>
+</section>
+
+<section id="admin">
+ <h2>👑 ADMIN PANEL</h2>
+
+ <div class="admin-card">
+  <h3>Deposit Settings</h3>
+  <p>Set Puja Advance Amount</p>
+
+  <input type="number" id="depositInput"
+   min="1" step="1" placeholder="Enter Amount ₹">
+
+  <button class="green" onclick="saveDeposit()">
+   SAVE DEPOSIT AMOUNT
+  </button>
+
+  <h3 id="currentDeposit">Current Deposit: ₹0</h3>
+ </div>
+
+ <div class="admin-card">
+  <h3>Booking Summary</h3>
+  <p>Total Bookings: <b id="totalCount">0</b></p>
+  <p>Pending: <b id="pendingCount">0</b></p>
+  <p>Confirmed: <b id="confirmedCount">0</b></p>
+  <p>Payment Verified: <b id="paidCount">0</b></p>
+  <p>Payment Pending: <b id="unpaidCount">0</b></p>
+ </div>
+
+ <div class="admin-card">
+  <h3>Customer Bookings</h3>
+  <div id="bookingList">No Bookings Yet</div>
+ </div>
+</section>
+
+<footer id="contact">
+ © 2026 Divine Puja Services
+</footer>
+
+<script>
+
+// UPI SETTINGS
+const UPI_ID = "7702860886@ybl";
+const WHATSAPP_NUMBER = "917702860886";
+
+// GET BOOKINGS
+function getBookings(){
+ try{
+  return JSON.parse(
+   localStorage.getItem("pujaBookings") || "[]"
+  );
+ }catch(e){return []}
+}
+
+// ADMIN DEPOSIT SETTINGS
+function getDeposit(){
+ return Number(localStorage.getItem("pujaDeposit") || 500);
+}
+
+function saveDeposit(){
+ let amount = Number(
+  document.getElementById("depositInput").value
+ );
+
+ if(!Number.isInteger(amount) || amount < 1){
+  alert("Enter a valid deposit amount");
+  return;
+ }
+
+ localStorage.setItem("pujaDeposit",amount);
+ updateDepositDisplay();
+ alert("Deposit Amount Saved Successfully!");
+}
+
+function updateDepositDisplay(){
+ let amount=getDeposit();
+
+ document.getElementById("currentDeposit")
+ .textContent="Current Deposit: ₹"+amount;
+
+ document.getElementById("depositInput").value=amount;
+}
+
+// DATE SELECTION
+const dateInput=document.getElementById("date");
+
+let today=new Date();
+let yyyy=today.getFullYear();
+let mm=String(today.getMonth()+1).padStart(2,"0");
+let dd=String(today.getDate()).padStart(2,"0");
+
+dateInput.min=yyyy+"-"+mm+"-"+dd;
+
+dateInput.addEventListener("change",function(){
+ document.getElementById("dateCheck").textContent=
+ this.value ? "Selected Date: "+this.value :
+ "Date not selected";
+});
+
+// CURRENT BOOKING
+let currentBookingId=null;
+
+// CREATE BOOKING
+document.getElementById("bookingForm")
+.addEventListener("submit",function(event){
+
+ event.preventDefault();
+
+ let name=document.getElementById("name").value.trim();
+ let mobile=document.getElementById("mobile").value.trim();
+ let puja=document.getElementById("pujaName").value;
+ let date=document.getElementById("date").value;
+ let address=document.getElementById("address").value.trim();
+
+ if(!/^[0-9]{10}$/.test(mobile)){
+  alert("Enter a valid 10 digit mobile number");
+  return;
+ }
+
+ let bookings=getBookings();
+
+ let duplicate=bookings.some(b=>
+  b.mobile===mobile &&
+  b.puja===puja &&
+  b.date===date
+ );
+
+ if(duplicate){
+  alert("This Puja is already booked for this date.");
+  return;
+ }
+
+ let bookingId="DP"+Date.now().toString().slice(-8);
+ let deposit=getDeposit();
+
+ let booking={
+  id:bookingId,
+  name:name,
+  mobile:mobile,
+  puja:puja,
+  date:date,
+  address:address,
+  deposit:deposit,
+  status:"Pending",
+  paymentStatus:"Not Paid",
+  createdAt:new Date().toISOString()
+ };
+
+ bookings.push(booking);
+
+ localStorage.setItem(
+  "pujaBookings",JSON.stringify(bookings)
+ );
+
+ currentBookingId=bookingId;
+
+ document.getElementById("bookingDetails").innerHTML=
+  "Booking ID: "+bookingId+
+  "<br>Puja: "+puja+
+  "<br>Date: "+date;
+
+ document.getElementById("payAmount").textContent=
+  "₹"+deposit;
+
+ document.getElementById("paymentBox").style.display="block";
+
+ document.getElementById("bookingForm").reset();
+
+ document.getElementById("dateCheck").textContent=
+  "Date not selected";
+
+ showBookings();
+updateCustomerPaymentStatus();
+ document.getElementById("paymentBox")
+ .scrollIntoView({behavior:"smooth"});
+
+});
+
+// FIND CURRENT BOOKING
+function findCurrentBooking(){
+ let bookings=getBookings();
+ return bookings.find(b=>b.id===currentBookingId);
+}
+function updateCustomerPaymentStatus(){
+
+    let booking=findCurrentBooking();
+
+    if(!booking) return;
+
+    let status=document.getElementById(
+        "customerPaymentStatus"
+    );
+
+    status.textContent=
+        "Payment Status: "+booking.paymentStatus;
+
+    if(booking.paymentStatus==="Paid"){
+        status.style.color="green";
+    }
+    else if(booking.paymentStatus==="Verification Pending"){
+        status.style.color="#d97706";
+    }
+    else{
+        status.style.color="red";
+    }
+}
+// UPI PAYMENT
+function payNow(){
+
+ let booking=findCurrentBooking();
+
+ if(!booking){
+  alert("Booking not found");
+  return;
+ }
+
+ let amount=Number(booking.deposit);
+
+ let upiLink=
+  "upi://pay?pa="+encodeURIComponent(UPI_ID)+
+  "&pn="+encodeURIComponent("Divine Puja Services")+
+  "&am="+encodeURIComponent(amount.toFixed(2))+
+  "&cu=INR"+
+  "&tn="+encodeURIComponent("Puja Booking "+booking.id);
+
+  let link = document.createElement("a");
+link.href = upiLink;
+document.body.appendChild(link);
+link.click();
+link.remove();
+}
+
+// UPI APP PAYMENT OPTIONS
+
+function payWithApp(packageName){
+
+    let booking = findCurrentBooking();
+
+    if(!booking){
+        alert("Booking not found");
+        return;
+    }
+
+    if(booking.paymentStatus === "Paid"){
+        alert("Payment is already verified.");
+        return;
+    }
+
+    let amount = Number(booking.deposit);
+
+    let upiLink =
+    "intent://pay?pa=" + encodeURIComponent(UPI_ID) +
+    "&pn=" + encodeURIComponent("Divine Puja Services") +
+    "&am=" + encodeURIComponent(amount.toFixed(2)) +
+    "&cu=INR" +
+    "&tn=" + encodeURIComponent("Puja Booking " + booking.id) +
+    "#Intent;scheme=upi;package=" + packageName + ";end";
+
+    window.location.href = upiLink;
+}
+
+function payPhonePe(){
+    payWithApp("com.phonepe.app");
+}
+
+function payGooglePay(){
+    payWithApp("com.google.android.apps.nbu.paisa.user");
+}
+
+function payPaytm(){
+    payWithApp("net.one97.paytm");
+}
+
+// CUSTOMER PAYMENT NOTIFICATION
+function notifyPayment(){
+
+ let bookings=getBookings();
+ let index=bookings.findIndex(
+  b=>b.id===currentBookingId
+ );
+
+ if(index===-1){
+  alert("Booking not found");
+  return;
+ }
+
+ if(bookings[index].paymentStatus==="Paid"){
+  alert("Payment is already verified.");
+  return;
+ }
+let transactionId = document.getElementById("transactionId").value.trim();
+
+if(!transactionId){
+    alert("Please enter UPI Transaction ID");
+    return;
+}
+
+bookings[index].transactionId = transactionId;
+ bookings[index].paymentStatus="Verification Pending";
+
+ localStorage.setItem(
+  "pujaBookings",JSON.stringify(bookings)
+ );
+
+ showBookings();
+
+ alert("Payment notification recorded. Admin must verify payment.");
+}
+
+// WHATSAPP BOOKING
+function sendWhatsApp(){
+
+ let booking=findCurrentBooking();
+
+ if(!booking){
+  alert("Booking not found");
+  return;
+ }
+
+ let message=
+ "🙏 Divine Puja Booking\n\n"+
+ "Booking ID: "+booking.id+"\n"+
+ "Name: "+booking.name+"\n"+
+ "Mobile: "+booking.mobile+"\n"+
+ "Puja: "+booking.puja+"\n"+
+ "Date: "+booking.date+"\n"+
+ "Address: "+booking.address+"\n"+
+ "Advance: ₹"+booking.deposit+"\n"+
+ "Payment: "+booking.paymentStatus;
+
+ let url="https://wa.me/"+WHATSAPP_NUMBER+
+ "?text="+encodeURIComponent(message);
+
+ window.open(url,"_blank");
+}
+
+// ADMIN BOOKING LIST
+function showBookings(){
+
+ let bookings=getBookings();
+
+ document.getElementById("totalCount").textContent=
+  bookings.length;
+
+ document.getElementById("pendingCount").textContent=
+  bookings.filter(b=>b.status==="Pending").length;
+
+ document.getElementById("confirmedCount").textContent=
+  bookings.filter(b=>b.status==="Confirmed").length;
+
+ document.getElementById("paidCount").textContent=
+  bookings.filter(b=>b.paymentStatus==="Paid").length;
+
+ document.getElementById("unpaidCount").textContent=
+  bookings.filter(b=>b.paymentStatus!=="Paid").length;
+
+ let list=document.getElementById("bookingList");
+ list.innerHTML="";
+
+ if(bookings.length===0){
+  list.textContent="No Bookings Found";
+  return;
+ }
+
+ bookings.forEach(function(b,index){
+
+  let card=document.createElement("div");
+  card.className="booking-item";
+
+  let details=document.createElement("div");
+
+  details.textContent=
+   "Booking ID: "+b.id+
+   "\nName: "+b.name+
+   "\nMobile: "+b.mobile+
+   "\nPuja: "+b.puja+
+   "\nDate: "+b.date+
+   "\nAddress: "+b.address+
+   "\nAdvance: ₹"+(b.deposit||0);
+
+  details.style.whiteSpace="pre-line";
+  card.appendChild(details);
+
+  let status=document.createElement("p");
+  status.textContent="Booking Status: "+b.status;
+  card.appendChild(status);
+
+  let payment=document.createElement("p");
+  payment.textContent="Payment Status: "+(b.paymentStatus||"Not Paid");
+  payment.style.color=
+   b.paymentStatus==="Paid"?"green":"#d97706";
+  payment.style.fontWeight="bold";
+  card.appendChild(payment);
+
+  // VERIFY PAYMENT
+  let verify=document.createElement("button");
+  verify.textContent=
+   b.paymentStatus==="Paid"?
+   "Payment Verified ✓":"Verify Payment / Mark Paid";
+
+  verify.className="green";
+  verify.disabled=b.paymentStatus==="Paid";
+
+  verify.onclick=function(){
+
+   if(confirm("Have you checked your UPI/bank transaction and received this payment?")){
+
+    bookings[index].paymentStatus="Paid";
+
+    localStorage.setItem(
+     "pujaBookings",JSON.stringify(bookings)
+    );
+
+    showBookings();
+   }
+  };
+
+  card.appendChild(verify);
+
+  // CONFIRM BOOKING
+  let confirmBtn=document.createElement("button");
+  confirmBtn.textContent=
+   b.status==="Confirmed"?
+   "Booking Confirmed ✓":"Confirm Booking";
+
+  confirmBtn.className="blue";
+  confirmBtn.disabled=b.status==="Confirmed";
+
+  confirmBtn.onclick=function(){
+
+   bookings[index].status="Confirmed";
+
+   localStorage.setItem(
+    "pujaBookings",JSON.stringify(bookings)
+   );
+
+   showBookings();
+  };
+
+  card.appendChild(confirmBtn);
+
+  // DELETE
+  let del=document.createElement("button");
+  del.textContent="Delete Booking";
+  del.className="red";
+
+  del.onclick=function(){
+
+   if(confirm("Delete this booking?")){
+    bookings.splice(index,1);
+
+    localStorage.setItem(
+     "pujaBookings",JSON.stringify(bookings)
+    );
+
+    showBookings();
+   }
+  };
+
+  card.appendChild(del);
+  list.appendChild(card);
+ });
+}
+
+// INITIAL LOAD
+updateDepositDisplay();
+showBookings();
+
+</script>
+
+</body>
+</html>
+
